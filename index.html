@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jegyzettömb</title>
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #eef1ee;
+      --panel: #fbfcfa;
+      --ink: #1d2622;
+      --muted: #5b6a63;
+      --line: #cdd6d0;
+      --rule: #e3e9e4;
+      --accent: #1f6f5c;
+      --warn: #a4412a
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #151a18;
+        --panel: #1c2320;
+        --ink: #e3ebe6;
+        --muted: #93a39a;
+        --line: #33403a;
+        --rule: #27312c;
+        --accent: #5fc2a8;
+        --warn: #e58a6f
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #151a18;
+      --panel: #1c2320;
+      --ink: #e3ebe6;
+      --muted: #93a39a;
+      --line: #33403a;
+      --rule: #27312c;
+      --accent: #5fc2a8;
+      --warn: #e58a6f
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-user-select: none;
+      user-select: none
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) 320px
+    }
+
+    @media (max-width:820px) {
+      .wrap {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0 0 2px
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0 0 10px;
+      font-size: 13px
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px
+    }
+
+    #pad {
+      display: block;
+      width: 100%;
+      height: min(70vh, 640px);
+      min-height: 320px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font: 15px/24px ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+      color: var(--ink);
+      tab-size: 4;
+      background: repeating-linear-gradient(transparent 0 23px, var(--rule) 23px 24px) 0 7px/100% 24px, var(--panel);
+      -webkit-user-select: text;
+      user-select: text
+    }
+
+    #pad:focus,
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    #msg {
+      min-height: 20px;
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--warn)
+    }
+
+    h2 {
+      font-size: 15px;
+      margin: 0 0 8px
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 2px
+    }
+
+    input {
+      width: 100%;
+      font: 15px ui-monospace, Consolas, Menlo, monospace;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      -webkit-user-select: text;
+      user-select: text
+    }
+
+    .side {
+      display: grid;
+      gap: 16px;
+      align-content: start
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font: 14px ui-monospace, Consolas, Menlo, monospace
+    }
+
+    th,
+    td {
+      text-align: right;
+      padding: 2px 8px;
+      border-bottom: 1px solid var(--rule)
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    @media print {
+      body * {
+        display: none !important
+      }
+
+      body::after {
+        content: "A nyomtatás le van tiltva.";
+        display: block;
+        font-size: 20px;
+        padding: 20px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <main class="panel">
+      <h1>Jegyzettömb</h1>
+      <p class="sub">Itt számolhatsz és jegyzetelhetsz. Mentés, megnyitás és beillesztés nincs, az oldal bezárásakor
+        minden törlődik.</p>
+      <textarea id="pad" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+        aria-label="Jegyzettömb" placeholder="Írj ide…"></textarea>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </main>
+    <aside class="side">
+      <section class="panel">
+        <h2>2 hatványai</h2>
+        <div class="scroll">
+          <table id="pow">
+            <thead>
+              <tr>
+                <th>n</th>
+                <th>2<sup>n</sup></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </div>
+  <script>
+    (function () {
+      var pad = document.getElementById('pad'), msg = document.getElementById('msg'), t;
+      function warn(s) { msg.textContent = s; clearTimeout(t); t = setTimeout(function () { msg.textContent = ''; }, 3000); }
+      // Beillesztés, húzás, mentés, megnyitás, nyomtatás tiltása
+      ['paste', 'drop', 'dragover'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { e.preventDefault(); if (ev !== 'dragover') warn('Beillesztés és húzás nem engedélyezett.'); }, true);
+      });
+      pad.addEventListener('beforeinput', function (e) {
+        var k = e.inputType || '';
+        if (k === 'insertFromPaste' || k === 'insertFromDrop' || k === 'insertFromYank' || k === 'insertFromPasteAsQuotation' || k === 'historyUndo' && false) { e.preventDefault(); warn('Beillesztés nem engedélyezett.'); }
+      });
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      document.addEventListener('keydown', function (e) {
+        var m = e.ctrlKey || e.metaKey, k = (e.key || '').toLowerCase();
+        if (m && (k === 's' || k === 'o' || k === 'p')) { e.preventDefault(); warn('Mentés, megnyitás és nyomtatás nem engedélyezett.'); }
+        if (m && k === 'v' || e.shiftKey && k === 'insert') { e.preventDefault(); warn('Beillesztés nem engedélyezett.'); }
+      }, true);
+      pad.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') { e.preventDefault(); var s = pad.selectionStart, en = pad.selectionEnd; pad.setRangeText('    ', s, en, 'end'); }
+      });
+      window.addEventListener('beforeunload', function (e) { if (pad.value.trim()) { e.preventDefault(); e.returnValue = ''; } });
+      // Hatványtábla
+      var tb = document.querySelector('#pow tbody'), h = '';
+      for (var i = 0; i <= 16; i++)h += '<tr><td>' + i + '</td><td>' + Math.pow(2, i) + '</td></tr>';
+      tb.innerHTML = h;
+    })();
+  </script>
+</body>
+
+</html>
