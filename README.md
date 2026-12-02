@@ -1,2 +1,2 @@
-# neferfeco.github.io
+# Hálózat segédlet
 For networking study...
